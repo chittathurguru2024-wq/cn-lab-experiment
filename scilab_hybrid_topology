@@ -1,0 +1,80 @@
+clf();
+
+// STAR TOPOLOGY (10 nodes)
+star_edges = [];
+for i = 2:10
+    star_edges = [star_edges; 1 i];
+end
+
+// RING TOPOLOGY (8 nodes)
+ring_edges = [];
+for i = 11:17
+    ring_edges = [ring_edges; i i+1];
+end
+ring_edges = [ring_edges; 18 11];
+
+// BUS TOPOLOGY (7 nodes)
+bus_edges = [];
+for i = 19:24
+    bus_edges = [bus_edges; i i+1];
+end
+
+// HYBRID CONNECTIONS
+hybrid_edges = [5 11; 15 19];
+
+// COMBINE ALL EDGES
+edges = [star_edges; ring_edges; bus_edges; hybrid_edges];
+
+// TOTAL NODES
+n = max(edges);
+
+// RANDOM POSITIONS FOR NODES
+x = rand(1, n);
+y = rand(1, n);
+
+// CLEAR FIGURE
+clf();
+
+// DRAW EDGES
+for i = 1:size(edges,1)
+    x1 = x(edges(i,1));
+    y1 = y(edges(i,1));
+    x2 = x(edges(i,2));
+    y2 = y(edges(i,2));
+    plot([x1 x2], [y1 y2]);
+end
+
+// DRAW NODES
+plot(x, y, 'ro');
+
+// LABEL NODES
+for i = 1:n
+    xstring(x(i), y(i), string(i));
+end
+
+// CREATE GRAPH (for calculations only)
+G = graph(edges(:,1), edges(:,2));
+
+// DEGREE CALCULATION
+deg = degree(G);
+
+// MAX CONNECTION NODE (FIXED FOR SCILAB)
+max_deg = max(deg);
+node = find(deg == max_deg);
+
+// DISPLAY OUTPUT
+disp("Total Nodes:");
+disp(n);
+
+disp("Total Edges:");
+disp(size(edges,1));
+
+disp("Degree of each node:");
+disp(deg);
+
+disp("Node with maximum connections:");
+disp(node);
+
+disp("Maximum degree:");
+disp(max_deg);
+
